@@ -37,7 +37,7 @@
       <h2 class="title">Links</h2>
       <ul>
         {%- for link in home.links %}
-        <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+        <li><a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ link.name }}</a></li>
         {%- endfor %}
       </ul>
     </nav>

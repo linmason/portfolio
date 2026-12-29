@@ -188,7 +188,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 | **Opening an article, phone** | The whole screen slides, top bar included. The line under the bar appears still. |
 | **Back** | The same movement reversed, returning to the same place in the list. The browser's Back button and Escape do the same. |
 | **Leaving an article another way** | Choosing a section or filter in the left column closes the article and goes there. |
-| **Links** | On desktop, fades out over the first 30% of a window of scrolling. |
+| **Links** | LinkedIn and GitHub open in a new tab (set by Mason); Email opens the mail app. On desktop, fades out over the first 30% of a window of scrolling. |
 
 ### Timing
 

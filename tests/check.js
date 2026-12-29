@@ -289,6 +289,16 @@ const behavior = {
       check(`${size}: solid above an article`, got === wanted, got);
     }
   },
+  async 'links to other sites open in a new tab, and Email does not'() {
+    const page = await visit('', desktop);
+    await page.context().route(url => !url.href.startsWith(new URL(base).origin), route => route.fulfill({ body: '' }));
+    for (const link of await page.locator('#mason .links a').all()) {
+      const name = await link.textContent();
+      if ((await link.getAttribute('href')).startsWith('mailto:')) { check(`${name} stays`, !await link.getAttribute('target')); continue; }
+      const [tab] = await Promise.all([page.context().waitForEvent('page', { timeout: 5000 }), link.click()]);
+      check(`${name} opens in a new tab`, page.url() === base && tab !== page, page.url());
+    }
+  },
   async 'everything can be read without the script'() {
     const page = await visit('', desktop, { javaScriptEnabled: false });
     await page.click('#work .item');
