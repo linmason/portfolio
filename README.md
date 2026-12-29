@@ -1,6 +1,6 @@
 # Mason Lin portfolio
 
-The site at <https://linmason.github.io/portfolio/>. Plain files, no installed packages: push to `main`, and GitHub Pages builds the pages.
+The site at <https://linmason.github.io/portfolio-template/>. Plain files, no installed packages: push to `main`, and GitHub Pages builds the pages.
 
 | To change | Edit |
 | --- | --- |
@@ -12,7 +12,7 @@ The site at <https://linmason.github.io/portfolio/>. Plain files, no installed p
 | Movement and filtering | `assets/js/site.js` |
 | The site's address | `_config.yml` |
 
-[DESIGN.md](DESIGN.md) says why things look and move the way they do. The [first commit](https://github.com/linmason/portfolio/tree/c794bf642862e070a445e45fef760159975978ff) is the one-file prototype it all came from.
+[DESIGN.md](DESIGN.md) says why things look and move the way they do. The [first commit](https://github.com/linmason/portfolio-template/tree/c794bf642862e070a445e45fef760159975978ff) is the one-file prototype it all came from.
 
 ## Add a page
 
@@ -79,7 +79,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open <http://localhost:4000/portfolio/>. While it runs, and with Node and Playwright installed, this compares the site with the measurements in DESIGN.md and looks for missing pictures, unknown filters and text that doesn't fit:
+Then open <http://localhost:4000/portfolio-template/>. While it runs, and with Node and Playwright installed, this compares the site with the measurements in DESIGN.md and looks for missing pictures, unknown filters and text that doesn't fit:
 
 ```bash
 node tests/check.js

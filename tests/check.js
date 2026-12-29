@@ -1,11 +1,11 @@
 /* Checks a running copy of the site against DESIGN.md, section 14, and checks the content for common slips.
 
-     node tests/check.js [address]        the address defaults to http://localhost:4000/portfolio/
+     node tests/check.js [address]        the address defaults to http://localhost:4000/portfolio-template/
 
    Needs Node and Playwright. The browser is Chrome's engine, so Safari still has to be checked by hand. */
 const { chromium } = require('playwright');
 const { AsyncLocalStorage } = require('async_hooks');
-const base = (process.argv[2] || 'http://localhost:4000/portfolio/').replace(/\/?$/, '/');
+const base = (process.argv[2] || 'http://localhost:4000/portfolio-template/').replace(/\/?$/, '/');
 const desktop = [1440, 860], phone = [390, 760];
 
 /* ---- what section 14 expects, within 1.5px ---- */

@@ -8,7 +8,7 @@ This document says how the site looks and behaves, and why. It was written on 28
 - **Default** means Claude chose it while building and Mason hasn't objected. It can change if there's a good reason.
 - **Open** means nobody has decided yet. Ask.
 
-**What wins when things disagree:** Mason, then this document, then the code. The separate design guide and showcase deck are older. They don't include the article pages, the final phone menu or the Safari fixes. The finished prototype, with placeholder words, is the repository's [first commit](https://github.com/linmason/portfolio/tree/c794bf642862e070a445e45fef760159975978ff).
+**What wins when things disagree:** Mason, then this document, then the code. The separate design guide and showcase deck are older. They don't include the article pages, the final phone menu or the Safari fixes. The finished prototype, with placeholder words, is the repository's [first commit](https://github.com/linmason/portfolio-template/tree/c794bf642862e070a445e45fef760159975978ff).
 
 ---
 
@@ -305,8 +305,8 @@ Without the script, everything can still be read: tiles and Back are ordinary li
 | --- | --- |
 | A real page per article, such as `/work/name/`, with the slide kept when it's opened from the list | Decided by Mason |
 | Jekyll, run by GitHub Pages itself, so there is no build step to maintain | Decided by Mason |
-| The repository is `portfolio`, so the address is `linmason.github.io/portfolio/` | From the repository Mason made |
-| A custom domain, or `linmason.github.io` on its own | Open. The address is set in one place, `_config.yml` |
+| The repository is `portfolio-template`, so the address is `linmason.github.io/portfolio-template/`. The main site moved to the repository `linmason.github.io` | Decided by Mason |
+| A custom domain | Open. The address is set in one place, `_config.yml` |
 
 - On GitHub Free, Pages needs a public repository. ([docs](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages))
 - The published site can be up to 1 GB. ([docs](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits))

@@ -1,7 +1,7 @@
 # Where the site lives. This is the one place to change if the repository is renamed or gets its own domain:
 # for linmason.github.io or a custom domain, set url to that address and baseurl to "".
 url: https://linmason.github.io
-baseurl: /portfolio
+baseurl: /portfolio-template
 
 # Everything you write is in content/. Each file in _work and _notes becomes a page, such as /work/project-one/
 collections_dir: content
