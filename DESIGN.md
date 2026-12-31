@@ -246,7 +246,7 @@ If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavi
 
 - Pictures are cropped to fit. Tiles are about 2:1 on desktop and nearly square on phones. The wide picture shows at about 3:1, so keep the subject in the middle band. An entry can set a focal point (`focus`) for its tile.
 - **Glyphs:** four strokes, 1.25px, in ink: arrow right (open), arrow left (back), chevron down (next), cross (close). There is no icon set.
-- **Favicon:** the red dot on its own. **Sharing picture** (`assets/social.png`): a screenshot of the landing block at 1200 × 630, taken at double size. Take a new one if the statement changes. Both are defaults.
+- **Favicon:** the red dot, hollow, as it looks beside a section you're not in (set by Mason). Not solid: on a light background, a solid red circle looks like the Japanese flag, and Safari adds a light background to dark icons in dark mode. In tabs it is transparent. The iPhone home screen icon has the paper color behind it, because iPhones turn transparent areas black. **Sharing picture** (`assets/social.png`): a screenshot of the landing block at 1200 × 630, taken at double size. Take a new one if the statement changes (default).
 
 ---
 

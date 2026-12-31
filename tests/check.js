@@ -350,6 +350,8 @@ async function content() {
   const missing = await page.context().newPage();
   const answer = await missing.goto(base + 'no-such-page/');
   check('an unknown address answers 404', answer.status() === 404, answer.status());
+  const icons = await page.$$eval('link[rel*=icon]', els => Promise.all(els.map(async el => (await fetch(el.href)).ok)));
+  check('the icons for tabs and home screens load', icons.length === 3 && icons.every(Boolean), `${icons}`);
 }
 
 (async () => {
