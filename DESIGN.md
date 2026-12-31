@@ -86,7 +86,7 @@ These live in `assets/css/tokens.css`.
 | Width | Overrides |
 | --- | --- |
 | 901–1180px | `--margin: 32px; --gutter: 36px`, tile column gap 28px, article Back column 96px |
-| 600–900px | `--margin: 32px`, statement 50px |
+| 600–900px | `--margin: 32px` |
 | Up to 900px | `--margin: 24px; --row: 25svh` (fallback `25vh`), `--a: calc(var(--row) * .34)`, `--b: calc(var(--row) * .77)` |
 
 `--a` is the center of the first line in a phone row. `--b` is the center of the filter line in the phone bar.
@@ -106,7 +106,7 @@ Each family has one job (set by Mason).
 | Text | Desktop | Phone |
 | --- | --- | --- |
 | MASON LIN, Work, Notes (and Links, desktop only) | Urbanist 500, 24/1.2 | Urbanist 500, 28/36px |
-| Statement | Newsreader 350, `clamp(31px, 3.65vw, 52px)`/1.14, -.015em | same, `clamp(31px, 9.4vw, 50px)` |
+| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 10.7% of its column, smaller on a short phone, 64px at most. Six evenly spaced lines |
 | Tile title | Newsreader 400, 25/1.2, -.005em (21px at 901–1180px) | 23/1.16 |
 | Tile description | Urbanist 450, 16/1.5, graphite, max 46ch (15/1.45 at 901–1180px) | 16/1.4 |
 | Small facts | Plex Mono 400, 13/1.6, graphite | same |
@@ -134,7 +134,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 
 - **The one line** is 1px, `--hairline`, vertical, on the right edge of the left column. It runs the full height of the page.
 - **Left column heading:** name on the left, 9px dot 32px short of the line. Hollow (1.5px ring) when you're elsewhere, filled when you're in that section. Filters are listed underneath and are only highlighted, **never dotted** (set by Mason).
-- **Landing block:** the statement fills row 2, with one line at the top, middle and bottom. Links sits in row 3 of the left column. A chevron sits at the bottom center of the page.
+- **Landing block:** the statement is one block in row 2 (set by Mason), with one line at the top, middle and bottom. The lines break in the same places at every width. Links sits in row 3 of the left column. A chevron sits at the bottom center of the page.
 - **Tile:** exactly one row high. Picture in the middle column; title with an arrow at the far right, facts and description in the right column. The whole tile is one link. The words start 5px above the picture's top edge, so the title lines up with the docked heading beside it.
 - A section is never shorter than three rows, even when a filter leaves one tile (default).
 - Safari's own bar stays translucent, so the tiles show through it as they scroll (set by Mason).
@@ -156,7 +156,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 - **The bar, and everything above it, is solid** (set by Mason). The rule: if the top bar covers the full width and the content scrolls into it, nothing shows through the bar or above it, behind Safari's own bar included. That is every view in this layout: landing block, tiles, articles and menu.
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
-- **Statement:** one line per row, in rows 2, 3 and 4.
+- **Statement:** one block, as on desktop, filling the space under the bar (set by Mason). Its lines are evenly spaced, and the chevron keeps a clear space above it, about a third of a row (set by Mason). Upright, the words make six lines, and held sideways, three. If the words change, count the lines again and set `--lines` in `page.css`.
 - **Tile:** picture takes two rows, words take one.
 
 ### Phone menu (revised by Mason, comment by comment)
@@ -336,7 +336,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 | Docked heading tops (MASON LIN, Work, Notes) | 25, 302, 580 | 25, 376, 726 | 25, 249, 473 |
 | Article picture | 744 × 245 | 744 × 319 | 568 × 192 |
 | Back, right edge | 1372 | 1612 | 992 |
-| Statement size | 52px | 52px | 37.4px |
+| Statement size | 48.6px | 48.6px | 33.3px |
 
 | Check | 390 × 760 | 360 × 640 |
 | --- | --- | --- |

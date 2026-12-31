@@ -44,7 +44,8 @@
     <div class="hero">
       <div class="statement">
         {%- for line in home.statement %}
-        <p><span>{{ line.gray }}</span> {{ line.black }}</p>
+        {%- assign words = line.black | split: " " %}
+        <p><span>{{ line.gray }}</span>{% for word in words %} {% if word contains "-" %}<b>{{ word }}</b>{% else %}{{ word }}{% endif %}{% endfor %}</p>
         {%- endfor %}
       </div>
       <button class="next" id="next" aria-label="Go to work">

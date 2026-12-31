@@ -231,10 +231,14 @@ svg {
   }
   .statement {
     height: calc(var(--row) - var(--gap));
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-size: clamp(31px, 3.65vw, 52px);
+  }
+  /* one block in row 2, with every line evenly spaced, whether it starts a sentence or carries one on */
+  .statement p {
+    font-size: 4.75cqi; /* a share of the column, so the lines break in the same places at every width */
+    line-height: calc((var(--row) - var(--gap) - 1.14em) / 2);
+  }
+  .statement p:first-child {
+    margin-top: calc((1.14em - (var(--row) - var(--gap) - 1.14em) / 2) / 2);
   }
   .next {
     position: absolute;
@@ -305,13 +309,21 @@ svg {
 }
 
 .statement {
+  container-type: inline-size;
   font-family: var(--serif);
   font-weight: 350;
   line-height: 1.14;
   letter-spacing: -0.015em;
 }
+.statement p {
+  text-wrap: balance;
+}
 .statement span {
   color: var(--graphite);
+}
+.statement b {
+  font-weight: inherit;
+  white-space: nowrap; /* a word with a hyphen stays on one line */
 }
 .next {
   display: grid;
@@ -436,15 +448,26 @@ svg {
     height: calc(var(--row) * 3);
     scroll-snap-align: start;
   }
+  /* one block: every line evenly spaced, from under the bar down to a clear space above the chevron.
+     --lines is how many lines the words break into, so change it if the statement changes */
   .statement {
-    display: grid;
-    grid-template-rows: repeat(3, var(--row));
+    --lines: 6;
+    --space: calc(var(--row) * 0.35); /* above the chevron */
+    height: calc(var(--row) * 3);
     padding: 0 var(--margin);
-    font-size: clamp(31px, 9.4vw, 50px);
   }
   .statement p {
-    padding-top: calc(var(--a) - 0.57em);
-    max-width: 15em;
+    --first: calc(var(--a) - 0.57em); /* where the first line starts, level with a heading in its row */
+    --pitch: min(
+      calc((var(--row) * 3 - var(--first) - var(--space) - 40px - 1.14em) / (var(--lines) - 1)),
+      1.95em
+    );
+    max-width: 9.85em; /* the lines break in the same places at every size */
+    font-size: min(10.7cqi, calc(var(--row) * 0.258 - 4.5px), 64px); /* the row keeps it smaller on a short phone */
+    line-height: var(--pitch);
+  }
+  .statement p:first-child {
+    padding-top: calc(var(--first) - (var(--pitch) - 1.14em) / 2);
   }
   .next {
     position: absolute;
@@ -551,9 +574,15 @@ svg {
     overflow: hidden;
   }
 }
-@media (max-width: 900px) and (min-width: 600px) {
+/* phone held sideways: the desktop's three lines */
+@media (max-width: 900px) and (orientation: landscape) {
   .statement {
-    font-size: 50px;
+    --lines: 3;
+    --space: calc(var(--row) * 0.5);
+  }
+  .statement p {
+    max-width: none;
+    font-size: min(4.75cqi, calc(var(--row) * 0.4));
   }
 }
 

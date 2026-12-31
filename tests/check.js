@@ -11,9 +11,9 @@ const desktop = [1440, 860], phone = [390, 760];
 /* ---- what section 14 expects, within 1.5px ---- */
 const desktopSizes = {
   //            line  picture      left  row    heading tops     article picture  Back  statement
-  '1440x860':  [292, [492, 245.3], 348, 277.3, [25, 302, 580], [744, 245.3], 1372, 52],
-  '1920x1080': [532, [492, 318.7], 588, 350.7, [25, 376, 726], [744, 318.7], 1612, 52],
-  '1024x700':  [256, [336, 192],   292, 224,   [25, 249, 473], [568, 192],   992, 37.4],
+  '1440x860':  [292, [492, 245.3], 348, 277.3, [25, 302, 580], [744, 245.3], 1372, 48.6],
+  '1920x1080': [532, [492, 318.7], 588, 350.7, [25, 376, 726], [744, 318.7], 1612, 48.6],
+  '1024x700':  [256, [336, 192],   292, 224,   [25, 249, 473], [568, 192],   992, 33.3],
 };
 const phoneSizes = {
   //          bar  name  right  picture      menu row
@@ -68,7 +68,7 @@ async function desktopSize(name) {
     const main = document.querySelector('main');
     return main.getBoundingClientRect().left + parseFloat(getComputedStyle(main, '::before').left);
   }), line);
-  expect(`${name} statement`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.statement')).fontSize)), statement);
+  expect(`${name} statement`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize)), statement);
   const shot = await box(page, '#work .shot');
   expect(`${name} tile picture`, [shot.width, shot.height], picture);
   expect(`${name} tile picture, left edge`, shot.left, left);
@@ -287,6 +287,36 @@ const behavior = {
       await page.goto(new URL(article, base).href);
       got = await along(page);
       check(`${size}: solid above an article`, got === wanted, got);
+    }
+  },
+  async 'the statement is one evenly spaced block, clear of the chevron, on every size'() {
+    const sizes = [...Object.keys(desktopSizes), ...Object.keys(phoneSizes), '1440x600', '1181x800', '901x700', '820x1180', '700x900', '402x717', '390x664', '375x553', '320x568', '874x340'];
+    for (const name of sizes) {
+      const [width, height] = name.split('x').map(Number), page = await visit('', [width, height]);
+      const at = await page.evaluate(() => {
+        const lines = [];                                                      // the top and bottom of every line of text
+        for (const p of document.querySelectorAll('.statement p')) {
+          const words = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+          for (let node; (node = words.nextNode());) for (let i = 0; i < node.length; i++) {
+            if (node.data[i] === ' ') continue;
+            const letter = document.createRange(); letter.setStart(node, i); letter.setEnd(node, i + 1);
+            const { top, bottom, right } = letter.getBoundingClientRect(), last = lines.at(-1);
+            if (last && Math.abs(last.top - top) < 5) last.right = Math.max(last.right, right); else lines.push({ top, bottom, right });
+          }
+        }
+        const steps = lines.slice(1).map((line, i) => line.top - lines[i].top);
+        return {
+          lines: lines.length, uneven: Math.max(...steps) - Math.min(...steps), size: parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize),
+          step: Math.min(...steps), under: document.querySelector('.next svg').getBoundingClientRect().top - lines.at(-1).bottom, right: Math.max(...lines.map(line => line.right)),
+          split: [...document.querySelectorAll('.statement b')].some(el => el.getClientRects().length > 1),
+        };
+      });
+      const wanted = width <= 900 && height > width ? 6 : 3;
+      check(`${name} statement: ${wanted} lines`, at.lines === wanted, `${at.lines} lines, so --lines in page.css may need changing`);
+      check(`${name} statement: evenly spaced`, at.uneven < 2 && at.step >= at.size * 1.05, `steps differ by ${at.uneven.toFixed(1)}px, ${at.step.toFixed(1)}px apart at ${at.size}px`);
+      check(`${name} statement: clear space above the chevron`, at.under >= 40, `${Math.round(at.under)}px`);
+      check(`${name} statement: inside the window, hyphenated words whole`, at.right <= width && !at.split);
+      await page.context().close();
     }
   },
   async 'Work and Notes are told apart when both are in the window, on desktop only'() {
