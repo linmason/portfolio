@@ -289,6 +289,27 @@ const behavior = {
       check(`${size}: solid above an article`, got === wanted, got);
     }
   },
+  async 'Work and Notes are told apart when both are in the window, on desktop only'() {
+    const pale = page => page.evaluate(() => Object.fromEntries(['work', 'notes'].map(id => [id, [...new Set([...document.querySelectorAll(`#${id} .item`)].map(el => getComputedStyle(el).opacity))].join()])));
+    const meet = (page, below) => page.evaluate(below => {                          // Notes starts below or above the middle of the window
+      document.documentElement.style.scrollSnapType = 'none';
+      scrollTo(0, document.querySelector('#notes .rows').getBoundingClientRect().top + scrollY - innerHeight * (below ? 0.7 : 0.3));
+    }, below);
+    for (const [size, wanted] of [[desktop, '0.28'], [phone, '1']]) {
+      const page = await visit('', size);
+      let got = await pale(page);
+      check(`${size}: nothing is pale during the landing block`, got.work === '1' && got.notes === '1', JSON.stringify(got));
+      await meet(page, true); await settled(page); got = await pale(page);
+      check(`${size}: in Work, Notes ${wanted === '1' ? 'stays as it is' : 'is pale'}`, got.work === '1' && got.notes === wanted, JSON.stringify(got));
+      if (size === phone) continue;
+      await meet(page, false); await settled(page); got = await pale(page);
+      check(`${size}: in Notes, Work is pale`, got.work === wanted && got.notes === '1', JSON.stringify(got));
+      await page.keyboard.press('Tab');
+      await page.locator('#work .item').last().evaluate(el => el.focus({ preventScroll: true })); await settled(page);
+      const focused = await page.locator('#work .item').last().evaluate(el => getComputedStyle(el).opacity);
+      check(`${size}: a tile reached by keyboard is never pale`, focused === '1', focused);
+    }
+  },
   async 'links to other sites open in a new tab, and Email does not'() {
     const page = await visit('', desktop);
     await page.context().route(url => !url.href.startsWith(new URL(base).origin), route => route.fulfill({ body: '' }));

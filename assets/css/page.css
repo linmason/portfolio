@@ -265,6 +265,15 @@ svg {
   .item .words {
     margin-top: -5px;
   }
+  /* Work and Notes can share the window, so the tiles of the one you're not in turn pale. Not when hovered: the pointer
+     rests on a tile while you scroll, and would light up the wrong one */
+  .item {
+    transition: opacity 0.35s var(--ease);
+  }
+  main:has(#work .head [aria-current="true"]) #notes .item:not(:focus-visible),
+  main:has(#notes .head [aria-current="true"]) #work .item:not(:focus-visible) {
+    opacity: 0.28;
+  }
 }
 /* each docked zone ends exactly where the page ends, so when Safari stretches past it the headings and the tiles move as one
    (not on very short windows, where the last heading has to ride up to show its filters) */

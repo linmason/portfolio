@@ -182,6 +182,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 | **Docking** | Desktop: MASON LIN starts docked in row 1; Work and Notes rise into rows 2 and 3 and stay. Phone: the next section's name pushes the last one out of the bar. |
 | **Clicking into place** | `scroll-snap-type` on the page. Every tile and the landing block are snap points. With a mouse or trackpad it locks when a scroll ends near one (`proximity`). Turned off on article pages. |
 | **Clicking into place, by touch** | The same swipe that moves to the next tile also moves to the next section, although that is a row further away (set by Mason). So on a touch screen held upright, every swipe ends on a stop (`mandatory`). Touch only (set by Mason). Not sideways, where a tile can be taller than the screen (default). The setting is `--snap` in `tokens.css`. |
+| **Telling Work and Notes apart, desktop** | When both are in the window, the tiles of the section you're not in turn pale (28%), and swap as you cross over (set by Mason). It follows the filled dot. Tiles are never pale during the landing block, so they don't fade in as an entrance. |
 | **Sliding to a section** | A heading, the chevron or a menu row slides the page there. Scrolling, touching or pressing a scroll key stops the slide at once. After a touch, the page glides to the nearest stop once it's let go. |
 | **Filtering** | The list fades out, changes and fades back at the top of the section. Choosing a filter in another section slides there. |
 | **Opening an article, desktop** | The left column holds still. Everything beside it slides left and the article slides in from the right. |
@@ -197,7 +198,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 | Slide to a section | 520ms + 0.22ms per pixel, 1100ms at most | cubic ease in and out |
 | Article slides in or out | 620ms | `--ease` |
 | Phone menu opens | 450ms | `--ease` |
-| Dot fills; arrow moves 5px on hover | 350ms | `--ease` |
+| Dot fills; tiles turn pale; arrow moves 5px on hover | 350ms | `--ease` |
 | Phone filter dot appears | 250ms | browser default |
 | List fades when filtering | 200ms out, 200ms in | linear |
 
