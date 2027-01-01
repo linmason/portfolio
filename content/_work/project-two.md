@@ -1,6 +1,6 @@
 ---
 title: "Project two — what it is"
-kind: Experiments
+kind: Experiment
 order: 2
 facts: [First fact, Second fact]
 description: "Placeholder text. The first sentence says what this is, and the second says what my part in it was."

@@ -21,5 +21,5 @@ links:
 # The first filter shows everything. The others match "kind" in the content files.
 # One or two words each, and four at most, so they fit one line on a phone.
 filters:
-  work: [All, Product, Experiments, Open Source]
+  work: [All, Product, Experiment, Open Source]
   notes: [Latest, Photography, Writing, Interactive]
