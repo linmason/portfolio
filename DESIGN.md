@@ -142,7 +142,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 ### Article page on desktop (sketched by Mason)
 
 - The left column stays. The rest becomes a wide column plus a **Back column as wide as the left one (224px)**.
-- Picture in row 1, title from row 2, level with Work. Then facts, text, a second picture of the same height, and more text.
+- Picture in row 1, title from row 2, level with Work. Then facts, text, a second picture of the same height, and more text. A drawing can be two rows high (set by Mason).
 - **← Back** sits at the top right, level with MASON LIN, and stays there while you scroll.
 - The dot of the section you came from stays filled.
 
@@ -249,6 +249,19 @@ If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavi
 - **Glyphs:** four strokes, 1.25px, in ink: arrow right (open), arrow left (back), chevron down (next), cross (close). There is no icon set.
 - **Favicon:** the red dot, hollow, as it looks beside a section you're not in (set by Mason). Not solid: on a light background, a solid red circle looks like the Japanese flag, and Safari adds a light background to dark icons in dark mode. In tabs it is transparent. The iPhone home screen icon has the paper color behind it, because iPhones turn transparent areas black. **Sharing picture** (`assets/social.png`): a screenshot of the landing block at 1200 × 630, taken at double size. Take a new one if the statement changes (default).
 
+### Drawings and screens
+
+For articles that explain something a photo can't (set by Mason, in [Chunked spatial navigation](https://github.com/linmason/linmason.github.io/blob/main/content/_work/spatial-navigation.md) on the main site). [README.md](README.md) has the sizes and how to add one.
+
+- **Shown whole**, never cropped, on a plain gray ground (`#D5D2CA`). Everything is black, white and gray. In screens of the site, the section dots keep their color.
+- **Two versions.** Phones get the same parts rearranged, so nothing gets too small to read.
+- **Keep everything at its natural shape.** Things shown side by side have the same size and line up. Don't stretch or enlarge a drawing to fill the frame. Empty ground is fine (set by Mason).
+- **Other people's products are drawn, not copied:** a few flat blocks that show the one idea, with no screenshots or logos (set by Mason). Page `#F7F6F3`, pictures `#D5D2CA`, text lines `#A6A39C`, anything behind `#8F8C85`. What matters most is ink, `#14130F`.
+- **Flat:** no shadows, gradients, round corners or device frames. Arrows and outlines are ink, about 2px. An outline marks the one thing to compare.
+- **Labels**, only where needed: Urbanist 500, about 14px on desktop and never under 11px on phones. Ink for what it is, graphite for whose it is, as in "The sheet Polestar".
+- **Screens** are real captures of the site, at 1440 × 860 and 402 × 717, showing the placeholder projects. If a filter name or the layout changes, make them again with the scripts in `drawings/` ([README.md](README.md) says how).
+- **A window and a phone together:** the phone stands in front, at the lower right, with a gap of ground around it so the two don't merge (set by Mason). The ground is darker there, `#8F8C85`. In `wide.jpg` both run off the bottom edge. In `tile.jpg` both are small and whole, in the same arrangement.
+
 ---
 
 ## 11. Content
@@ -266,9 +279,58 @@ Stand-in claims never go into the repository, because its history is public too.
 
 ### Writing
 
-- Titles: the name, then what it is.
+- Titles: the name, then what it is. A short name that says enough can stand alone, such as "Chunked spatial navigation".
 - Descriptions: what it is, then your part in it.
 - Filters: one or two words, four at most, so they fit one line on a phone.
+- The words are Mason's. Fix typos and join sentences, and tell him about any reason or link you added, so he can check that it's what he thinks.
+
+### Articles
+
+This is for projects, under Work. Notes have their own part below.
+
+Mason shaped the first project article, [Chunked spatial navigation](https://github.com/linmason/linmason.github.io/blob/main/content/_work/spatial-navigation.md) on the main site, edit by edit. It is the pattern for the next ones. Leave out a part if the project has nothing for it. Everything here is set by Mason unless it says default.
+
+**What it argues**
+
+- **One goal.** Everything in the article supports it. Something that serves a second goal comes out, and can become its own article.
+- **Every detail leads to the goal.** Say what it is, then what it makes possible for the person using it. A list of features isn't enough.
+- **Say a thing once.** If two paragraphs explain the same thing, keep the better one.
+
+**The order**
+
+1. **The goal:** why it matters, and what it lets people do.
+2. **The thesis,** right after it, in the same section: "To achieve this, …". One short paragraph that names the few ideas that answer the goal. It reads as part of the story, not as a list.
+3. **Existing patterns:** the work it learns from, and why each one helps with this goal. Only what they do, not how it was used here.
+4. **One section for each idea,** in the order and the words of the thesis.
+5. **Other sizes or devices** last.
+
+**How it reads**
+
+- **For** HCI practitioners, engineers, managers and designers. A few HCI terms, such as scaffold, chunk, mental model or spatial map, are welcome where the sentence around them explains them.
+- **Section titles say what the section is about,** in the thesis's words, often with its purpose: "Chunked scrolling, to build the spatial map". Not "Goal" or "Existing work". About 45 characters at most, to fit one line on a phone (default).
+- **Inside a section,** a detail opens with a few bold words, as in "**One scroll.** Everyone already knows…". Smaller headings would look the same as section titles (default).
+- **Text first, then its picture.** All the text about a picture goes above it.
+- It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default).
+- Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
+- The first one has about 850 words and 7 pictures (default).
+- The small facts are what it is and when, such as "Design showcase" and "December 2026" (default).
+
+If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
+
+### Notes
+
+The main site has two kinds (set by Mason). The filters here, Photography, Writing and Interactive, are from the prototype.
+
+- **Postcard:** a journal-like article, with images and reflection.
+- **Fieldnote:** reflection and thoughts on different ideas and experiences.
+
+How to write them (default, until Mason has shaped the first ones):
+
+- They are personal, so "I" is right, and they don't need a goal, a thesis or sections. Keep the order and the voice of what Mason wrote.
+- The reflection is his. Fix typos, but don't add feelings, lessons or conclusions.
+- In a Postcard, the images carry as much as the words. Put each one beside the moment it belongs to, with the text about it first.
+- A Fieldnote is mostly words. It still needs a picture for its tile and the top of the page, so ask for one.
+- Before publishing, ask about people who can be recognized in a photo, and about places he'd rather not name.
 
 ---
 
@@ -284,6 +346,7 @@ Plain files and no client-side framework. GitHub Pages runs Jekyll, which puts t
 | `assets/js/site.js` | Movement and memory (section 7) |
 | `404.html` | The landing block with other words. No script |
 | `tests/check.js` | Section 14, as a script |
+| `drawings/` | Makes the drawings in section 10. Not part of the site |
 
 | Part of the script | Job |
 | --- | --- |
