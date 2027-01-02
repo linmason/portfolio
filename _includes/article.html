@@ -1,7 +1,9 @@
 {%- comment -%}
   A full page: the picture, the title and facts, then the text. A picture on its own line in the text gets the full
   width, and the text continues below it. Picture paths are written relative to the content file, so they also show
-  up when you read that file on GitHub. Links to other pages are written from the start of the site: /notes/note-two/
+  up when you read that file on GitHub. A picture titled "row" or "tall" is a drawing: it is shown whole, and phones get
+  their own version of it, which has the same name and ends in -phone.jpg. Links to other pages are written from the
+  start of the site: /notes/note-two/
 {%- endcomment -%}
 {%- assign start = "/" | relative_url -%}
 {%- assign here = page.url | relative_url -%}
@@ -21,7 +23,13 @@
       {%- for part in parts offset: 1 %}
       {%- assign picture = part | split: "</p>" | first %}
       {%- assign text = part | remove_first: picture | remove_first: "</p>" | strip %}
+      {%- if picture contains 'title="tall"' or picture contains 'title="row"' %}
+      {%- assign url = picture | split: 'src="' | last | split: '"' | first %}
+      {%- assign picture = picture | remove: ' title="row"' | remove: ' title="tall"' %}
+      <div class="shot drawn{% if part contains 'title="tall"' %} tall{% endif %}"><picture><source media="(max-width:900px)" srcset="{{ url | replace: '.jpg', '-phone.jpg' }}"><img{{ picture }}</picture></div>
+      {%- else %}
       <div class="shot"><img{{ picture }}</div>
+      {%- endif %}
       {%- if text != "" %}
       <div class="words">{{ text }}</div>
       {%- endif %}

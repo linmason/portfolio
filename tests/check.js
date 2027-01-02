@@ -378,7 +378,7 @@ async function content() {
       const article = await visit(new URL(e.path, base).href.slice(base.length), phone);
       const pictures = await article.evaluate(async () => {
         const all = [...document.querySelectorAll('#full img')];
-        const urls = [...all.map(i => [i.src, i.alt]), [document.querySelector('#full source').srcset, 'wide']];
+        const urls = [...all.map(i => [i.src, i.alt]), ...[...document.querySelectorAll('#full source')].map(s => [s.srcset, 'the other shape'])];
         return Promise.all(urls.map(async ([url, alt]) => {
           const r = await fetch(url), ok = r.ok && await createImageBitmap(await r.blob()).then(b => b.width, () => 0);
           return { url: new URL(url, location).pathname, ok, alt };
@@ -390,6 +390,20 @@ async function content() {
       }
       check(`${e.path} has one picture per line in its text`, await article.$$eval('#full .shot', els => els.every(el => el.querySelectorAll('img').length === 1)) &&
         await article.$$eval('#full .words img', els => !els.length));
+      if (await article.locator('.drawn').count()) {           // drawings are shown whole, one or two rows high
+        const whole = () => [...document.querySelectorAll('.drawn img')].every(i => {
+          const { objectFit, backgroundColor } = getComputedStyle(i);
+          return objectFit === 'contain' && backgroundColor === 'rgb(213, 210, 202)';   // the ground reaches the edges
+        });
+        check(`${e.path} drawings are shown whole on phones`, await article.evaluate(whole));
+        check(`${e.path} drawings have a phone version`, await article.$$eval('.drawn img', els => Promise.all(els.map(i => { i.loading = 'eager'; return i.decode().then(() => i.currentSrc.endsWith('-phone.jpg'), () => false); }))
+          .then(all => all.every(Boolean))));
+        const wide = await visit(new URL(e.path, base).href.slice(base.length), desktop);
+        check(`${e.path} drawings are shown whole on desktop`, await wide.evaluate(whole));
+        const row = (await box(wide, '#full .shot')).height;
+        const heights = await wide.$$eval('.drawn', els => els.map(el => [el.matches('.tall'), el.getBoundingClientRect().height]));
+        check(`${e.path} drawings are one or two rows high`, heights.every(([tall, h]) => near(h, tall ? row * 2 + 32 : row)), heights.join(' '));
+      }
       const lost = await article.$$eval('#full .words a', els => Promise.all(els.filter(a => a.origin === location.origin)
         .map(async a => (await fetch(a.href)).ok ? '' : a.getAttribute('href'))).then(all => all.filter(Boolean)));
       check(`${e.path} links lead somewhere`, !lost.length, lost.join(', '));
